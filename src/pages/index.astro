@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
+  .map(({ id, data }) => ({ ...data, slug: id.replace(/\.md$/, '') }));
+const projects = (await getCollection('projects'))
+  .filter(({ data }) => data.featured)
+  .map(({ id, data }) => ({ ...data, slug: id.replace(/\.md$/, '') }));
+const href = (to) => `${import.meta.env.BASE_URL}${to.replace(/^\//, '')}`;
+---
+
+<BaseLayout>
+  <section class="hero page-wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="status-pulse"></span> NIVAN PANGHAL · SOFTWARE ENGINEER · INDIA</div>
+      <h1>Build quickly.<br />Know what <em class="gradient-text">ships.</em></h1>
+      <p class="hero-lede">I use AI to move faster. I still read the code, test the flows, and check the security before I ship.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={href('/projects/')}>See what I’ve built <span>↗</span></a>
+        <a class="text-link" href="mailto:nivanpanghal@gmail.com">Talk engineering <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span> Right now: <strong>n8n workflows</strong> · shipped: <strong>Kurso</strong></div>
+    </div>
+    <a class="scroll-cue" href="#about"><span></span> A BIT MORE ABOUT ME</a>
+  </section>
+
+  <section class="intro-section page-wrap" id="about">
+    <div class="section-kicker">01 / WHY I BUILD</div>
+    <div class="intro-grid">
+      <h2>Give me a problem.<br /><em>Let me figure it out.</em></h2>
+      <div class="intro-body">
+        <p>I’m Nivan, a self-taught product engineer in India. I like learning how a system works, pulling it apart, and building something useful from what I find.</p>
+        <p>I built <a href="https://kurso.in" target="_blank" rel="noreferrer">Kurso</a>, a course platform that connects creators and learners through WhatsApp and Telegram. Building it taught me how product decisions turn into real engineering work: APIs, payments, data, delivery, and all the edge cases in between.</p>
+        <p>I’m looking for a software engineering team where I can spend more time building with other engineers and take ownership of the product work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach-section page-wrap" id="approach">
+    <div class="approach-heading">
+      <div class="section-kicker">02 / HOW I WORK</div>
+      <h2>Vibe code.<br /><em>Then verify.</em></h2>
+      <p>AI helps me move fast. It doesn’t get to decide when the work is done.</p>
+    </div>
+    <div class="approach-copy">
+      <p>I’ve spent about two years vibe coding while building SaaS products. I use Claude and other AI tools to get a working version sooner, then I review what changed and make sure I understand it.</p>
+      <p>I write unit and integration tests, and use Playwright to check real user flows end to end. I try awkward inputs, empty states, failures, and the paths people may take when they don’t have permission.</p>
+      <p>Security is part of the feature. With Supabase, I pay attention to table policies, data access, and permissions. A screen can look perfect while exposing data it should protect.</p>
+      <p class="strong-opinion">The blanket claim that “vibe coders can’t be software engineers” is wrong. Beginners can ship code they don’t understand; experienced builders can use AI and still own every decision. If you’ve built SaaS, learned through the hard parts, and test what you ship, AI can make you a faster and better engineer.</p>
+    </div>
+  </section>
+
+  <section class="toolkit-section page-wrap" id="toolkit">
+    <div class="section-heading">
+      <div><div class="section-kicker">03 / TOOLS I’VE WORKED WITH</div><h2>I pick up new stacks <em>as I go.</em></h2></div>
+    </div>
+    <p class="toolkit-intro">I’m comfortable moving between languages and frameworks. The fundamentals transfer; I manage risk with small changes, tests, and clear access boundaries.</p>
+    <div class="toolkit-grid">
+      <div class="tool-group"><span class="tool-group-label">LANGUAGES & DATA</span><p>Python · TypeScript · JavaScript · Machine learning · Deep learning · Computer vision</p></div>
+      <div class="tool-group"><span class="tool-group-label">WEB & MOBILE</span><p>Next.js · React · React Native · Expo · Express · Flask</p></div>
+      <div class="tool-group"><span class="tool-group-label">PRODUCT INTEGRATIONS</span><p>WhatsApp API · Telegram API · Payment gateways · AI integrations · RAG · n8n</p></div>
+      <div class="tool-group"><span class="tool-group-label">DATA & INFRA</span><p>Supabase · Firebase · Cloudflare · Google Cloud</p></div>
+    </div>
+  </section>
+
+  <section class="work-section page-wrap" id="work">
+    <div class="section-heading">
+      <div><div class="section-kicker">04 / BUILT & BUILDING</div><h2>Work that made it <em>out the door.</em></h2></div>
+      <a class="text-link" href={href('/projects/')}>All projects <span>↗</span></a>
+    </div>
+    {projects.map((project, index) => <article class="project-feature">
+      <div class="project-feature-number">0{index + 1}</div>
+      <div class="project-feature-main">
+        <div class="project-meta">{project.status} <span>·</span> PRODUCT ENGINEERING</div>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <div class="stack-list">{project.stack.map((item) => <span>{item}</span>)}</div>
+        <div class="project-actions"><a class="text-link" href={href(`/projects/${project.slug}/`)}>How I built it <span>↗</span></a>{project.liveUrl && <a class="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visit Kurso <span>↗</span></a>}</div>
+      </div>
+      <div class="project-aside"><span class="aside-orbit" aria-hidden="true">K</span><span>LIVE IN PRODUCTION</span></div>
+    </article>)}
+    <article class="current-feature">
+      <span class="current-index">NOW / IN PROGRESS</span>
+      <h3>n8n workflows</h3>
+      <p>I’m building workflows that connect services, move data, and take repetitive steps out of a process. More details when the work is ready to show.</p>
+      <span class="current-stack">n8n · APIs · Webhooks · AI integrations</span>
+    </article>
+  </section>
+
+  <section class="writing-section page-wrap" id="writing">
+    <div class="section-heading">
+      <div><div class="section-kicker">05 / NOTES FROM BUILDING</div><h2>Things I’ve <em>learned by doing.</em></h2></div>
+      <a class="text-link" href={href('/blog/')}>All writing <span>↗</span></a>
+    </div>
+    <div class="post-list">{posts.map((post) => <a class="post-row" href={href(`/blog/${post.slug}/`)}>
+      <span class="post-date">{post.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
+      <span class="post-title-wrap"><strong>{post.title}</strong><small>{post.summary}</small></span>
+      <span class="post-category">{post.category}</span><span class="post-arrow">↗</span>
+    </a>)}</div>
+  </section>
+
+  <section class="contact-section page-wrap">
+    <div class="section-kicker">06 / NEXT UP</div>
+    <h2>Have something <em>good to build?</em></h2>
+    <p>I’m looking for my next software engineering role. If your team cares about shipping and owning the details, I’d like to hear from you.</p>
+    <a class="button button-primary" href="mailto:nivanpanghal@gmail.com">Email me <span>↗</span></a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('projects')).map(({ id, data }) => ({ ...data, slug: id.replace(/\.md$/, '') }));
+const href = (to) => `${import.meta.env.BASE_URL}${to.replace(/^\//, '')}`;
+---
+<BaseLayout title="Selected work — Nivan Panghal" description="Selected product engineering work by Nivan Panghal.">
+  <section class="page-hero page-wrap"><div class="eyebrow"><span class="status-pulse"></span> SELECTED WORK</div><h1>Ideas, made<br /><span class="gradient-text">operational.</span></h1><p>A selection of products and systems I’ve helped bring from a blank page into the world.</p></section>
+  <section class="content-section page-wrap"><div class="project-list">{entries.map((project, index) => <a class="work-row" href={href(`/projects/${project.slug}/`)}><span class="work-row-index">0{index + 1}</span><div><span class="work-status">{project.status}</span><h2>{project.title}</h2><p>{project.summary}</p><div class="stack-list">{(project.stack ?? []).map((item) => <span>{item}</span>)}</div></div><span class="work-row-arrow">↗</span></a>)}</div></section>
+</BaseLayout>
