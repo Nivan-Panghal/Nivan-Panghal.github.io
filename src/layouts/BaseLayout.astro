@@ -1,7 +1,12 @@
 ---
-import '../styles/global.css';
-import '../styles/cosmic-refresh.css';
-import '../styles/editorial.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/site.css';
 const { title = 'Nivan Panghal — Software Engineer', description = 'Software engineer and product builder exploring systems, science, and the space between.' } = Astro.props;
 const path = Astro.url.pathname;
 const links = [{ label: 'Work', href: '/projects/' }, { label: 'How I work', href: '/#approach' }, { label: 'Writing', href: '/blog/' }];
@@ -12,15 +17,12 @@ const href = (to) => `${import.meta.env.BASE_URL}${to.replace(/^\//, '')}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080b13" />
+    <meta name="theme-color" content="#06080e" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
   </head>
-  <body style={`--planetary-bg: url('${href('/planetary-night.svg')}')`}>
+  <body>
     <div class="space-backdrop" aria-hidden="true"></div>
     <header class="site-header">
       <a class="wordmark" href={href('/')} aria-label="Nivan home"><span class="wordmark-orbit">✳</span> nivan<span class="wordmark-dot">.</span></a>
